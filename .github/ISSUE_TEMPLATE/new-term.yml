@@ -1,0 +1,62 @@
+name: New term
+description: Propose a technique or word the skills should know
+title: "[term] "
+labels: ["new term"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      placeholder: e.g. hitstop, coyote time, global illumination
+    validations:
+      required: true
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill
+      options:
+        - game-feel
+        - prompt-spellbook
+        - swarm-gamedev
+        - not sure
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+      description: One or two sentences in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Starting value and source
+      description: A number with units, and a link to where it comes from. Say "rule of thumb" if it has no canonical source.
+      placeholder: "0.1 s (Celeste Player.cs, JumpGraceTime)"
+    validations:
+      required: true
+  - type: textarea
+    id: avoid
+    attributes:
+      label: When not to use it
+      description: Multiplayer, accessibility, performance or readability cases where it hurts.
+    validations:
+      required: true
+  - type: textarea
+    id: casual
+    attributes:
+      label: Casual phrases that should map to it
+      placeholder: '"feels floaty", "jumps feel unfair"'
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Engine snippet (optional)
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The definition is in my own words, and sources are linked, not pasted.
+          required: true

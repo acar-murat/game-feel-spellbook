@@ -1,0 +1,92 @@
+# Sources
+
+Every public source behind the skills, grouped, with one line on what each contributes.
+Items marked **(unverified)** could not be read in full when this list was compiled (for example X and TikTok pages that block automated reading). They are kept for context and credit, not as evidence for any value.
+
+This project is not affiliated with, sponsored by or endorsed by anyone listed here.
+
+## Streams, clips and posts (December 2026)
+
+| Source | What it contributes |
+|---|---|
+| [Dexerto: xQc builds a Roblox game with AI workers](https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/) | Start of xQc's vibe-coding streams (8 Dec 2026): a Roblox game built with an AI coding agent. |
+| [talkesport: xQc mocap suit for a vibe-coded ping-pong game](https://www.talkesport.com/streaming/xqc-mocap-suit-vibe-coding-ping-pong-game/) | Pong Master in Unreal Engine 5, motion-capture session on 15 Dec. (unverified, read through a search snippet) |
+| [Decrypt: rage coding and "prompt engineering is dead"](https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead) | Swarms of up to 53 agents; conflicting instructions and bugs showed more compute did not guarantee better software. |
+| [MindStudio: what the xQc streams teach about vibe coding](https://www.mindstudio.ai/blog/xqc-ai-vibe-coding-streamer/) | "Swarm it", video-based prompting, lock gameplay before polish, the "global illumination" vocabulary example. |
+| [NeonGameWall: xQc vibe-coding clips and memes](https://neongamewall.com/news/xqc-vibe-coding-clips-memes) | Dated clip roundup, tool timeline, and the call advice: one game bible, spec first, reference images, F5 debug menu, corrections saved as skills. |
+| [Clip: the 13 Dec call with Lauren Tan and Thariq](https://x.com/alexmichael/status/2132289701050532012) | Lauren Tan's "learn more words" and Thariq's "one game bible, spec first" advice. (unverified, X page not readable) |
+| [Clip: mocap session](https://x.com/yoxics/status/2133003592240161261) | xQc records ping-pong moves in a mocap suit. (unverified) |
+| [Clip: 25 moves added by the agent](https://x.com/drahirt/status/2132340527697981519) | Video-to-animation workflow on stream. (unverified) |
+| [Clip: dodge roll handed to the agent](https://x.com/alexmichael/status/2132327486491156502) | Record-and-point prompting. (unverified) |
+| [Clip: speech-to-agent "translator"](https://x.com/wirelyss/status/2132268710236766616) | Translating casual speech into technical terms, the idea `game-feel` builds on. (unverified) |
+| [YouTube Short: every ping-pong move mocapped](https://www.youtube.com/shorts/jo7x-FL-Qns) | Public video of the Pong Master animation work. |
+| [YouTube: 7 minutes of xQc vibe coding](https://www.youtube.com/watch?v=sOTJA_XfWUA) | Compilation of the streams. |
+| [TikTok: reading a list of graphics terms as a prompt](https://www.tiktok.com/@vlewl/video/7719648843754786070) | The "reads the list out loud" moment. (unverified, page not readable) |
+| [Vaibhav Sisinty on X: Pong Master controls](https://x.com/VaibhavSisinty/status/2133177911570301254) | Forehand, backhand, slice and smash controls. (unverified) |
+| [vibecodelikexqc.com timeline](https://vibecodelikexqc.com/timeline) | Unofficial fan timeline, including the "prompt spells" idea. Fan archive, treat with care. |
+
+### Vocabulary posts and glossaries
+
+| Source | What it contributes |
+|---|---|
+| [Lauren Tan (@poteto), glossary at poteto.fyi](https://poteto.fyi/en/glossary/) | 12 terms including coyote time, hitstop, impact frame, perceived latency, optimistic UI and graceful degradation. |
+| [Ziwen (@ziwenxu_): game-feel vocabulary post](https://x.com/ziwenxu_/status/2129076297951322265) | Game feel, coyote time, buffering, hitstop, impact frame, trauma shake, camera look-ahead and damping. (unverified, full text not readable) |
+| [Ziwen (@ziwenxu_): lighting vocabulary post](https://x.com/ziwenxu_/status/2132028116604178724) | Global illumination, baked and real-time GI, lightmaps, light probes, irradiance volumes, DDGI. (unverified) |
+| [Meta Alchemist (@meta_alchemist): 95 game dev words](https://x.com/meta_alchemist/status/2132415643630579765) | A broad game-dev glossary for prompting. (unverified, full text not readable) |
+| [XQCtranslator (open source fan project)](https://github.com/VedSoni-dev/XQCtranslator) | Casual-to-technical glossary; renders hitstop as a short gameplay freeze. |
+| [xqc.academy](https://xqc.academy/) | Fan lessons, including a list of game-design words. Fan site. |
+| [awesome-magic-words](https://github.com/prabhic/awesome-magic-words) | Terms of art that steer AI agents. |
+
+## Game-feel talks, books and code
+
+| Source | What it contributes |
+|---|---|
+| Jan Willem Nijman (Vlambeer), "The Art of Screenshake", 2013 ([write-up](https://gamedeveloper.com/design/vlambeer-co-founder-shares-advice-on-building-better-action-games)) | Screenshake, kick opposite the shot, knockback, permanence, hit pause, camera lerp. |
+| [Community recreation of "The Art of Screenshake"](https://dkliao.itch.io/the-art-of-screenshake-recreation/devlog/451576/quick-breakdown-of-all-the-effects) | Step-by-step list of the tweaks. A reconstruction, not Nijman's own list. |
+| Martin Jonasson and Petri Purho, "Juice it or Lose it", 2012 ([summary](https://gamejuice.pages.dev/articles/juice-it-or-lose-it-lessons)) | Juice, tweening, squash and stretch, particles, sound. |
+| [Game Developer: "Jugglers and tweens"](https://gamedeveloper.com/programming/jugglers-and-tweens) | Tweening as the 12 animation principles. |
+| Steve Swink, *Game Feel* (2008) ([survey citing it](https://arxiv.org/pdf/2011.09201)) | Definition of game feel; response under 100 ms. The 240 ms "correction cycle" figure is (unverified) against the book. |
+| Masahiro Sakurai, Famitsu column on hitstop ([Source Gaming](https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/)) | Equal freeze for attacker and victim, scaled by damage with a cap, less for projectiles, victim shake, 4-frame blend into the hurt pose. |
+| [Sakurai, "Stop for Big Moments!"](https://www.youtube.com/watch?v=OdVkEOzdCPw) | Big-moment pauses. |
+| Squirrel Eiserloh, "Juicing Your Cameras With Math", GDC 2016 ([GDC Vault](https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing)) | Trauma-based shake (shake = trauma²) and camera smoothing. |
+| [Bevy 2D screen shake example](https://bevy.org/examples/camera/2d-screen-shake/) | Reference trauma values: +0.4 per hit, decay 0.5/s, 10° roll, 20 px offset. |
+| Maddy Thorson, ["Celeste & Forgiveness"](https://maddymakesgames.com/articles/celeste_and_forgiveness/index.html) | Coyote time, jump buffering, corner correction, halved peak gravity. |
+| [Celeste Player.cs (open source)](https://github.com/NoelFB/Celeste/blob/master/Source/Player/Player.cs) | Shipped values: coyote 0.1 s, variable jump 0.2 s, freeze frames 0.05–0.1 s, accel 1000 vs decel 400, air control 0.65, rumble pairs. |
+| [Daniel Holden: a new movement model](https://theorangeduck.com/page/new-movement-model) | Spring half-lives for acceleration (0.1 s) and deceleration (0.05 s). |
+| [Howling Moon: improved lerp smoothing](https://howlingmoonsoftware.com/improved-lerp-smoothing/) | Frame-rate-independent damping formula. |
+| [easings.net source](https://github.com/ai/easings.net) | Easing curves; ease-out-back overshoot. |
+| [Game Developer: God of War combat canceled](https://www.gamedeveloper.com/game-platforms/combat-canceled-i-god-of-war-i-action-game-design) | Input buffering and cancel windows. |
+| [Overwatch, "Play by Sound", GDC 2016](https://gdcvault.com/play/1023010/Overwatch-The-Elusive-Goal-Play) | Sound that carries gameplay information. |
+| [Overwatch gameplay architecture and netcode, GDC 2017](https://gdcvault.com/play/1024001) | Client prediction and rollback. |
+| [Riot: the state of hit registration](https://playvalorant.com/en-us/news/dev/the-state-of-hit-registration/) | Which hit feedback plays instantly and which waits for the server. |
+| [Riot VFX style guide](https://nexus.leagueoflegends.com/en-us/2017/10/dev-leagues-vfx-style-guide/) | Readability over spectacle in team fights. |
+| ["Embracing Push Forward Combat in DOOM", GDC 2018](https://gdcvault.com/play/1024940/Embracing-Push-Forward-Combat-in) | Combat pacing that rewards aggression. |
+| [Halopedia: aim assist](https://www.halopedia.org/Aim_assist) | Magnetism, friction and bullet-bending terms. |
+| [The Astronauts: Witchfire aim assist](https://www.theastronauts.com/2019/02/witchfire-aim-assist) | Impact nudging instead of curved bullets. |
+| [PC Gamer: Monster Hunter Wilds hitstop](https://pcgamer.com/games/rpg/monster-hunter-wilds-game-director-says-the-betas-missing-hitstop-has-already-been-tweaked-thanks-to-very-positive-feedback-from-hitstop-hungry-veteran-hunters) | Evidence that players notice missing hitstop. |
+| [Godot Tween docs](https://docs.godotengine.org/en/stable/classes/class_tween.html) | Tweens follow the engine time scale; default linear transition. |
+| [eonevolve: game feel and juice](https://learn.eonevolve.com/topics/game-design/game-feel-and-juice/) | Glossary values (hitstop 1–4 frames vs 50–100 ms) and a 30 ms mobile feedback rule. Practitioner source. |
+
+## Official agent docs
+
+| Source | What it contributes |
+|---|---|
+| [Anthropic: Claude Code best practices](https://code.claude.com/docs/en/best-practices) | Give the agent a check to run; SPEC.md by interview; short CLAUDE.md; skills on demand; hooks for rules without exceptions; read-only reviewer subagents. |
+| [Anthropic: Claude Code plugins](https://docs.claude.com/en/docs/claude-code/plugins) | Plugin and marketplace format used by this repo. |
+| [Anthropic: effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Smallest set of high-signal tokens; just-in-time retrieval. |
+| [OpenAI: Codex best practices](https://learn.chatgpt.com/guides/best-practices) | Goal, Context, Constraints, Done when; AGENTS.md; one job per skill. |
+| [OpenAI Cookbook: PLANS.md](https://developers.openai.com/cookbook/articles/codex_exec_plans.md) | Execution plans for long tasks. |
+| [Cursor: best practices for coding with agents](https://cursor.com/blog/agent-best-practices) | Plan mode, committed failing tests, stop hooks with an iteration cap. |
+| [GitHub: Spec Kit](https://github.github.com/spec-kit/) | Spec, plan, tasks flow with a project constitution. |
+| [Google: Conductor](https://developers.googleblog.com/en/conductor-introducing-context-driven-development-for-gemini-cli/) | spec.md and plan.md per track. |
+
+## Studies and essays
+
+| Source | What it contributes |
+|---|---|
+| [Zi, Menon and Guha, "More Than a Score" (arXiv 2508.03678)](https://arxiv.org/abs/2508.03678v1) | More detailed prompts raise code pass rates, mostly through I/O specs, edge cases and stepwise breakdowns. |
+| [Murr, Grainger and Gao (arXiv 2311.07599)](https://arxiv.org/abs/2311.07599v1) | Prompt specificity effects vary by model. |
+| [Under-specification study (arXiv 2604.24712)](https://arxiv.org/html/2604.24712) | Under-specification can both help and hurt. |
+| [Simon Willison: vibe game development, Oct 2026](https://simonwillison.net/2026/oct/28/vibe-game-development) | Playable games are now easy; novel ideas and feel are the bottleneck. |
+
+No controlled study has tested game-feel vocabulary itself. The skills treat terms as compressed specs and always pair them with a number and a check.

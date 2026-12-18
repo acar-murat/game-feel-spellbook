@@ -1,0 +1,84 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Hook tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run node tests
+        run: node --test
+
+  skills:
+    name: SKILL.md frontmatter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Every SKILL.md has name and description
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const found = [];
+          (function walk(dir) {
+            for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (e.name === 'node_modules' || e.name === '.git') continue;
+              const p = path.join(dir, e.name);
+              if (e.isDirectory()) walk(p);
+              else if (e.name === 'SKILL.md') found.push(p);
+            }
+          })('skills');
+          if (found.length === 0) { console.error('No SKILL.md files found under skills/'); process.exit(1); }
+          let bad = 0;
+          for (const f of found) {
+            const text = fs.readFileSync(f, 'utf8').replace(/^﻿/, '');
+            const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+            const fm = m ? m[1] : '';
+            const missing = ['name', 'description'].filter(k => !new RegExp('^' + k + ':\\s*\\S', 'm').test(fm));
+            if (!m || missing.length) {
+              console.error(`${f}: missing frontmatter ${m ? missing.join(', ') : 'block'}`);
+              bad++;
+            } else {
+              console.log(`ok  ${f}`);
+            }
+          }
+          process.exit(bad ? 1 : 0);
+          EOF
+
+  links-internal:
+    name: Markdown links (internal)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check relative links and files
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress './**/*.md'
+          fail: true
+
+  links-external:
+    name: Markdown links (external, advisory)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check external links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # X, TikTok and some news sites block bots; failures here do not fail the build.
+          args: --no-progress --max-retries 2 --timeout 20 --accept 200,206,403,429 --exclude 'x\.com' --exclude 'tiktok\.com' './**/*.md'
+          fail: false

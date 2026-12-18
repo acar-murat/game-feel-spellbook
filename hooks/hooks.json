@@ -1,0 +1,16 @@
+{
+  "description": "Blocks global time-scale changes (Engine.time_scale, Time.timeScale, SetGlobalTimeDilation, ...) in gameplay code. Opt out with GAME_FEEL_ALLOW_TIMESCALE=1.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/guard-timescale.js\""
+          }
+        ]
+      }
+    ]
+  }
+}

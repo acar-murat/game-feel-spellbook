@@ -1,0 +1,45 @@
+name: Bug
+description: Something is wrong in a skill, the hook, the install or the docs
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - game-feel skill
+        - prompt-spellbook skill
+        - swarm-gamedev skill
+        - time-scale hook
+        - install / marketplace
+        - docs
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: For the hook, include the file path and the line it blocked or missed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Install with ...
+        2. Ask ...
+        3. See ...
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: Plugin version, Claude Code version, OS, engine
+      placeholder: "0.1.0, Claude Code x.y.z, Windows 11, Godot 4.x"
