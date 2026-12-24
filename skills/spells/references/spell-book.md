@@ -126,7 +126,9 @@ First cast: "When I say to juice it, like juice the graphics... this is called t
 Recipe: expand into named techniques with numbers, never into adjectives. Look and lighting: the
 prompt-spellbook skill (GI, PBR, tonemapping, fog, AO). Feedback and impact: the game-feel skill
 (hitstop, flash, shake, layered sound). Pick the 3 to 6 that address the gap, one at a time, with a
-capture after each.
+capture after each at the same camera and moment. For "make it realistic", walk the
+[twelve-word realism ladder](../../prompt-spellbook/references/game-art-and-lighting.md#the-twelve-word-realism-ladder)
+(procedural noise to ACES filmic tone mapping), skipping the words that do not fit the scene.
 
 "The UI is very AI" recipe ([23 Dec upload, 25:20](https://www.youtube.com/watch?v=y-Bxv3N2-rY&t=1520s)):
 pick five reference UIs from different shipped games in the same genre, write what each does for

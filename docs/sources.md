@@ -50,6 +50,14 @@ for any number.
 | [Game*Spark: 20-minute AI prototype mimics year-plus game](https://en.gamespark.jp/article/2026/12/23/3634.html) (23 Dec) | The same event from the developer's side: clones can reach players before the original ships. |
 | [xqcworld.com timeline](https://xqcworld.com/timeline) | Fan timeline checked on 22 Dec: games started from 17 to 22 Dec, Opus 5.6 on 21 Dec, no public release yet, rumours it rejects. Fan site, treat with care. |
 
+### Other creators (not related to the xQc streams)
+
+Useful work from people who are not part of the xQc streams and the posts around them.
+
+| Source | What it contributes |
+|---|---|
+| [ali.builds.things on Instagram: "Make it realistic" tells an AI almost nothing](https://www.instagram.com/reel/DhVKMwOzeMP/) (24 Dec) | The twelve-word realism ladder (procedural noise, normal mapping, roughness map, ambient occlusion, soft directional shadows, subsurface scattering, planar reflection, water caustics, fresnel rim light, volumetric fog, emissive bloom, ACES filmic tone mapping) shown one word at a time on the same three.js race; the one-line effect per word; the "one race, one camera, only the words change" method. The values in the ladder table are this project's starting points, not the reel's prompts. |
+
 ### Vocabulary posts and glossaries
 
 | Source | What it contributes |

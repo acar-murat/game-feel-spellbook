@@ -16,6 +16,7 @@ Reference files:
 | Term | One line | Reference |
 |---|---|---|
 | Acceleration curve | Separate start and stop rates; snappy start, controlled stop | [techniques](../skills/game-feel/references/techniques.md) |
+| ACES filmic tone mapping | Filmic curve that maps HDR to the screen; switch it on first | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | Aim assist (friction, magnetism) | Reticle slows over a target on gamepad and touch | [techniques](../skills/game-feel/references/techniques.md) |
 | Air control | How much steering the player keeps in the air | [techniques](../skills/game-feel/references/techniques.md) |
 | Ambient occlusion | Soft contact shadows in creases and corners | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
@@ -41,10 +42,12 @@ Reference files:
 | Design tokens | Named colour, type and spacing values | [ui-and-web](../skills/prompt-spellbook/references/ui-and-web.md) |
 | Done when | The check that proves a task is finished | [SPEC-template](../skills/swarm-gamedev/references/SPEC-template.md) |
 | Easing | Non-linear interpolation (ease-out, ease-out-back) | [techniques](../skills/game-feel/references/techniques.md) |
+| Emissive bloom | Emissive above 1 on true light sources only, bloom threshold ~1.0 | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | Fast restart | Back in control within 1–2 s of failing in a hard game | [techniques](../skills/game-feel/references/techniques.md) |
 | Feel constants | One table holding every feel number in the spec | [SPEC-template](../skills/swarm-gamedev/references/SPEC-template.md) |
 | FOV kick | Field of view punches out on dash or power | [techniques](../skills/game-feel/references/techniques.md) |
 | Freeze frame | See hitstop | [techniques](../skills/game-feel/references/techniques.md) |
+| Fresnel rim light | Edge highlight (1 − N·V)^p that traces silhouettes | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | Gauntlet (spell) | Rival versions built in parallel, scored blind against one rubric | [spell-book](../skills/spells/references/spell-book.md) |
 | Global illumination (GI) | Indirect bounce light: baked, probe-based or real-time | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | Graceful degradation | Drop expensive effects first on weak devices | [techniques](../skills/game-feel/references/techniques.md) |
@@ -62,6 +65,7 @@ Reference files:
 | Light probes | Sampled lighting for moving objects | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | Match / hill climb loop (spell) | Build toward a reference; a fresh reviewer scores each round; round cap | [spell-book](../skills/spells/references/spell-book.md) |
 | Micro-interaction | Small UI response to an action | [ui-and-web](../skills/prompt-spellbook/references/ui-and-web.md) |
+| Normal mapping | Texture that bends lighting to fake cracks and small detail | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | Optimistic UI | Show the result before the server confirms | [ui-and-web](../skills/prompt-spellbook/references/ui-and-web.md) |
 | Particles | Short-lived sprites for sparks, dust, debris | [techniques](../skills/game-feel/references/techniques.md) |
 | Pause vs stop (spell) | Pause finishes the current step and waits; stop cancels now | [spell-book](../skills/spells/references/spell-book.md) |
@@ -70,17 +74,23 @@ Reference files:
 | Permanence | Shells, decals and bodies that stay, under a budget | [techniques](../skills/game-feel/references/techniques.md) |
 | Personal-best celebration | Short count-up, sting and particles on a real new record | [techniques](../skills/game-feel/references/techniques.md) |
 | Pitch variation | ±5% random pitch on repeated sounds | [techniques](../skills/game-feel/references/techniques.md) |
+| Planar reflection | Mirrored second render of the scene for flat water | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
+| Procedural noise | Layered noise (fBm) that breaks flat colour into sand, rock, dirt | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | Progression gates / crescendo | Same mechanic, goals growing 2–3× per gate, something new at each | [techniques](../skills/game-feel/references/techniques.md) |
 | Progressive disclosure | Show basics first, details on demand | [ui-and-web](../skills/prompt-spellbook/references/ui-and-web.md) |
 | Rarity tiers | Each tier adds one channel: colour, glow, particles, motion | [techniques](../skills/game-feel/references/techniques.md) |
+| Realism ladder (twelve words) | Twelve techniques added one at a time to the same scene | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | Roll call (spell) | Named list of running agents: task, files, last update, blocked or not | [spell-book](../skills/spells/references/spell-book.md) |
+| Roughness map | Per-pixel roughness: chrome shiny, rust matte, on one material | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | Shot list / framing | Wide, medium, close-up; camera moves | [video](../skills/prompt-spellbook/references/video.md) |
 | Sightlines and landmarks ("weenie") | Keep the next exciting place visible to pull the player forward | [techniques](../skills/game-feel/references/techniques.md) |
 | Skeleton loader | Placeholder shapes while content loads | [ui-and-web](../skills/prompt-spellbook/references/ui-and-web.md) |
 | Slow motion / time dilation | Killcams and replays only in multiplayer | [techniques](../skills/game-feel/references/techniques.md) |
+| Soft directional shadows | Soft-edged sun shadows that ground objects (PCF or VSM) | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | SPEC.md | Single source of truth written before the swarm builds | [SPEC-template](../skills/swarm-gamedev/references/SPEC-template.md) |
 | Spell | A one-word command that always expands into the same recipe and check | [spells](../skills/spells/SKILL.md) |
 | Squash and stretch | Elastic scale overshoot, e.g. 0 → 1.1 → 1.0 | [techniques](../skills/game-feel/references/techniques.md) |
+| Subsurface scattering / translucency | Light through cloth, leaves or skin from behind | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | Text budget | World text only for numbers the player acts on | [techniques](../skills/game-feel/references/techniques.md) |
 | Time scale (global) | Engine-wide clock; blocked by the hook in gameplay code | [engines](../skills/game-feel/references/engines.md) |
 | Trauma screen shake | Shake = trauma², trauma decays over time | [techniques](../skills/game-feel/references/techniques.md) |
@@ -90,6 +100,7 @@ Reference files:
 | Vignette | Darkened screen edges; low-health pulse | [techniques](../skills/game-feel/references/techniques.md) |
 | Visible cue instead of a meter | Show charge or heat on the character or object, not on a bar | [techniques](../skills/game-feel/references/techniques.md) |
 | Volumetric light | Visible light shafts through fog or dust | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
+| Water caustics | Moving light ripples projected on surfaces under water | [game-art-and-lighting](../skills/prompt-spellbook/references/game-art-and-lighting.md) |
 | Weapon sway / bob | Viewmodel motion tied to look and walk | [techniques](../skills/game-feel/references/techniques.md) |
 
 Missing a term? See [CONTRIBUTING.md](../CONTRIBUTING.md).

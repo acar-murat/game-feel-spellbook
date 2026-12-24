@@ -1,6 +1,6 @@
 {
   "name": "game-feel-spellbook",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Game-feel vocabulary for AI-built games: turn 'make it feel better' into hitstop, trauma screen shake, coyote time and friends, with real numbers, engine snippets, an agent-swarm workflow, a spell book of reusable agent commands and a multiplayer time-scale guard.",
   "author": { "name": "acar-murat", "url": "https://github.com/acar-murat" },
   "homepage": "https://github.com/acar-murat/game-feel-spellbook",

@@ -4,6 +4,14 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+### Added
+
+- `prompt-spellbook`: the twelve-word realism ladder (procedural noise, normal mapping, roughness map, ambient occlusion, soft directional shadows, subsurface scattering, planar reflection, water caustics, fresnel rim light, volumetric fog, emissive bloom, ACES filmic tone mapping) with starting values, three.js names, a done-when check per word and the "same race, only the words change" method; a "realistic desert racer" ready-made spell. Credited to a reel by ali.builds.things, which is not related to the xQc streams.
+- `spells`: the `juice` recipe walks the ladder for "make it realistic".
+- Sources: an "other creators" section for useful work outside the xQc streams.
+
 ## [0.2.0] - 2026-12-24
 
 ### Added

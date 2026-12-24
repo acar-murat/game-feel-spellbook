@@ -61,7 +61,11 @@ the check.
    produces muddled output. For each term, add a number and a scope from the reference file.
 4. **Write the spell block** (format below) and show it to the user before building. They will often
    correct one line, which is far cheaper than correcting a finished build.
-5. **Build one line at a time** when the work is iterative, verifying each before the next.
+5. **Build one line at a time** when the work is iterative, verifying each before the next. Keep the
+   test fixed while you do it (the same scene, camera path, seed or input replay), so each change in the
+   picture can only come from the new line. The
+   [twelve-word realism ladder](references/game-art-and-lighting.md#the-twelve-word-realism-ladder)
+   is a worked example for "make it realistic".
 6. **Verify with evidence**: a screenshot next to the reference, a recording, a Lighthouse or
    profiler number, a test. If you cannot produce the evidence, say what the user should check.
 

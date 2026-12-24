@@ -125,6 +125,10 @@ The `spells` skill holds the commands that kept coming back on the streams, writ
 Eighteen spells in all, plus a template for your own: [`skills/spells/references/spell-book.md`](skills/spells/references/spell-book.md).
 Two rules come built in: spells never lift permissions or limits, and `match` only takes references you may use (your own art, licensed or public-domain material, or a shipped game used only to name its techniques).
 
+## Twelve words for "make it realistic"
+
+Not from the xQc streams, but useful: a reel by [ali.builds.things](https://www.instagram.com/reel/DhVKMwOzeMP/) takes one three.js desert race and adds twelve named techniques, one at a time, with the same camera and the same car: **procedural noise, normal mapping, roughness map, ambient occlusion, soft directional shadows, subsurface scattering, planar reflection, water caustics, fresnel rim light, volumetric fog, emissive bloom, ACES filmic tone mapping**. The `prompt-spellbook` skill now has them as an ordered ladder, with starting values, three.js names and a check per word: [`game-art-and-lighting.md`](skills/prompt-spellbook/references/game-art-and-lighting.md#the-twelve-word-realism-ladder).
+
 ## Cheat sheet: 15 terms worth knowing
 
 Starting values, not laws. Tune them in a build, with your hands on the controller.

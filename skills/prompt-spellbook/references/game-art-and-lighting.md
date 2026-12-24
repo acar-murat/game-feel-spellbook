@@ -90,6 +90,44 @@ run on a phone.
 | Rim light / fresnel | Edge highlight that separates objects from background | Characters against busy backgrounds |
 | Palette | Limited set of colours | Give hex values or a palette image |
 
+## The twelve-word realism ladder
+
+"Make it realistic" tells an agent almost nothing. A reel by the creator
+[ali.builds.things](https://www.instagram.com/reel/DhVKMwOzeMP/) (24 Dec 2026; not part of the xQc
+streams) shows the alternative on a three.js desert racer built with Opus 5.6 and Blender: twelve
+named techniques added one at a time to **one race, one camera and the same car**, so each word's
+effect is visible on its own. The twelve words and the one-line effect each one is credited with:
+
+| # | Technique | What it fixes (from the reel) | Starting values | three.js | Done when |
+|---|---|---|---|---|---|
+| 1 | Procedural noise | "Turns flat orange into sand" | 3–5 octaves of fBm (simplex or Perlin), lacunarity 2, gain 0.5; one large scale for dunes, one small for grain (*start*) | noise in the material shader (`onBeforeCompile`, or TSL `mx_noise_float`); or bake it in Blender | the ground reads as sand with no visible tiling at the race camera |
+| 2 | Normal mapping | "Cuts cracks in the boulders" | tangent-space normal map baked from a high-poly sculpt; `normalScale` 0.5–1.5 (*start*) | `MeshStandardMaterial.normalMap`, `normalScale` | cracks catch light and shade as the sun moves, with no extra geometry |
+| 3 | Roughness map | "Splits chrome from rust" | chrome: metalness 1, roughness 0.05–0.2; rust and paint: metalness 0, roughness 0.6–0.9 (*start*) | `roughnessMap` (green channel), `metalnessMap` (blue); pack AO, roughness, metalness into one ORM texture | chrome reflects the sky while rust stays matte on the same car |
+| 4 | Ambient occlusion | "Darkens every gap" | baked AO in the texture for fixed creases; screen-space AO radius 0.3–1 m for contact (*start*) | `aoMap`, plus a post pass (`GTAOPass`, or the N8AO library) | wheel wells, grilles and rock seams darken; no halo around the car |
+| 5 | Soft directional shadows | "Put the cars on the ground" | one sun; shadow map 2048²; tight shadow camera that follows the player; small negative bias and a normal bias to stop acne (*start*) | `renderer.shadowMap.type = PCFSoftShadowMap` (or `VSMShadowMap`), `light.shadow.mapSize`, `.radius`, `.bias`, `.normalBias` | cars cast soft-edged shadows that touch their tyres; no flicker or stripes |
+| 6 | Subsurface scattering | "Lights the flag from behind" | for thin cloth and leaves, back-lit translucency: add light from behind scaled by thickness (*start*) | `MeshPhysicalMaterial` with `transmission` and a low `thickness`, or a custom translucency term | the flag glows warm when the sun is behind it |
+| 7 | Planar reflection | "Gives you the race twice" | a mirrored second render of the scene for flat water; render it at half resolution (*start*) | `Reflector` (examples `objects/Reflector.js`), `textureWidth` / `textureHeight` | cars and cliffs reflect in the water, and the frame time stays in budget |
+| 8 | Water caustics | "Ripple over the sunken rocks" | two caustic textures scrolling at different speeds and scales, projected onto surfaces below the waterline, fading with depth (*start*) | custom shader using world position below the water height, or a light cookie | moving light ripples on the rocks under water, none above it |
+| 9 | Fresnel rim light | "Traces every spike" | rim = (1 − N·V)^p, p 2–5, coloured to match the sun or sky, low intensity (*start*) | custom term in the material (`onBeforeCompile` or TSL) | silhouettes of spikes and roll cages stand out against the cliffs |
+| 10 | Volumetric fog | "Buries the cliffs in dust" | height fog thickest near the ground; density low enough that the next landmark stays visible (*start*) | built-in `Fog` / `FogExp2` is distance fog only; true volumetrics need a ray-marched pass; add god rays as a post effect | distant cliffs fade into warm dust; the track ahead stays readable |
+| 11 | Emissive bloom | "Now it burns" | emissive intensity above 1 on exhaust flames only; bloom threshold ~1.0 so only true highlights glow, strength 0.3–1 (*start*) | `emissive`, `emissiveIntensity`, `UnrealBloomPass` (or selective bloom) | the nitro flames glow; the sand and the sky do not |
+| 12 | ACES filmic tone mapping | "Balances it all" | ACES or AgX; exposure tuned to the sun, about 1.0 (*start*) | `renderer.toneMapping = THREE.ACESFilmicToneMapping` (or `AgXToneMapping`), `toneMappingExposure`; with `EffectComposer`, end on an `OutputPass` | no clipped white sky, no crushed black shadows, colours look natural |
+
+How to use it:
+
+- **Cast one word at a time, and keep the test fixed.** The reel's real lesson is the method: the same
+  race, camera path and car for every step, so a change in the picture can only come from the new word.
+  For an agent, that means a fixed seed, a recorded input replay or a fixed camera path, and a capture
+  at the same moments after each step.
+- **Order.** Surface detail first (1 to 3), then contact and occlusion (4, 5), then special light paths
+  (6 to 9), then atmosphere and glow (10, 11). The reel adds tone mapping last for the reveal. In a real
+  project, switch it on **first**, so every later step is judged under the final curve.
+- **Only the words that fit the scene.** Water caustics and planar reflection need water; subsurface
+  scattering needs cloth, leaves, skin or wax. A ladder for a night city would swap them for wet-road
+  reflections and light cookies.
+- **Watch the frame budget at every step.** Planar reflection renders the scene twice, and volumetric fog
+  and AO are full-screen passes. On phones, use the "runs on phones" spell below instead.
+
 ## Ready-made spells
 
 ```text
@@ -99,6 +137,11 @@ run on a phone.
                       volumetric shafts through windows, strong value contrast, SSAO.
 "clean stylised":     toon shading with 2 bands, 2 px outline, flat albedo palette of 8 hex colours,
                       no SSR, mild bloom, neutral tonemap.
+"realistic desert racer" (the twelve-word ladder, one word per capture at a fixed race replay):
+                      procedural noise sand; normal-mapped rocks; roughness map chrome vs rust; AO;
+                      soft directional shadows; flag translucency; planar reflection and caustics in
+                      the water; fresnel rim light; height fog; emissive bloom on the flames only;
+                      ACES filmic tone mapping switched on first.
 "runs on phones":     baked lighting only, 1-2 shadow cascades or blob shadows, no SSR/SSAO/volumetrics,
                       LODs on everything, particle overdraw budget, 30 or 60 fps cap per tier.
 ```
