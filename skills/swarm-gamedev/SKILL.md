@@ -185,6 +185,31 @@ loop); what may it touch (worktree, permissions, owned folders); what stops it
 (turn limit, budget, a Stop hook); and where does the result go and who signs
 off (a branch per agent, a summary file, the user plays the build).
 
+### 10. Long sessions with many agents
+
+The December 2026 streams kept hitting the same walls once a session ran for hours: nobody knew what
+was cooking, the machine slowed to a crawl, agents sat waiting on a permission prompt nobody saw, and
+good versions were lost to the next change. The `spells` skill in this plugin has a recipe for each;
+the short version:
+
+- **Keep a project board.** One file listing every project and agent in flight, with owner and status.
+  On the 21 Dec stream xQc had to ask an agent to write the list in Paint because he had "forgot what
+  we're working on". `roll-call` keeps it current.
+- **Checkpoint before you judge.** When many branches are in flight, converge them into one build
+  (`checkpoint`) before giving feedback, or the feedback lands on a version nobody is running.
+- **Pause is not stop.** `pause` lets agents finish the current step; `stop` cancels. Say which.
+- **Commit every good version** (`git`) and branch before variants. "Make sure we save the old one."
+- **Spend the strong model where it matters.** On 21 Dec: "maybe we ultra code the game mechanics, but
+  I don't think we should ultra code the whole game" ([4:43](https://www.youtube.com/watch?v=0afvW0yo9_I&t=283s)).
+  Highest effort on the core mechanic and the hard bugs; faster models and lower effort for bulk assets,
+  menus and renames.
+- **Leave headroom** on the machine the user is on (streaming, playtesting), and move whole projects to a
+  second machine with `offload` instead of piling more agents on one.
+- **A silent agent is a blocked agent** until proven otherwise. Check for pending permission prompts
+  first; in a stream uploaded on 23 Dec a whole project waited on one.
+- **The same tools, skills and rules on every machine.** A second machine without the project's skills
+  builds a different game.
+
 ## Mapping casual requests to the process
 
 Streamers and creators have made voice-style agent prompting popular. In his
@@ -195,7 +220,10 @@ and "parallelism raises cost as fast as output", and found no reliable evidence
 that yelling at agents helps
 ([MindStudio](https://www.mindstudio.ai/blog/xqc-ai-vibe-coding-streamer/),
 [Decrypt](https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead)).
-Casual requests are a fine way to start; this table shows what to do with them.
+By 21 to 23 December he was naming his own reusable commands on stream ("the juice spell", "the
+yoink skill", "hyper cook") and running a second PC for agents; the `spells` skill in this plugin
+turns those into fixed recipes. Casual requests are a fine way to start; this table shows what to do
+with them.
 
 | The user says | Do this |
 |---|---|
@@ -206,7 +234,14 @@ Casual requests are a fine way to start; this table shows what to do with them.
 | "just fix it", repeated a third time | Stop. `/clear`, rewrite the prompt with the symptom, file and done-when. |
 | "MAKE NO MISTAKES", shouting, threats | Do not add emphasis. Add a check: a test, a hook, or a done-when item. |
 | "build the whole game tonight" | Run the unattended checklist (section 9), then phase 1 only. Polish waits for a played grey box. |
-| "make it look like [game]" | Ask for or collect reference images, write them into SPEC.md, and compare screenshots against them in the loop. |
+| "make it look like [game]" | Ask for or collect reference images, write them into SPEC.md, and compare screenshots against them in the loop. Take techniques from another studio's game, not its characters, levels, assets or code. |
+| "checkpoint", "save all departments", "sync all instances" | Cast `checkpoint` (spells skill): pause, merge one at a time, tag, launch one build. |
+| "take a pause", "hold" | Cast `pause`: finish the current step, then wait. Not `stop`. |
+| "git this", "save this version" | Commit now with a message saying what works; branch before the next variant. |
+| "yoink this", "hill climb loop", "until they can't tell the difference" | Cast `match`: a rubric, a capture, a fresh reviewer each round, a round cap. Own or licensed references only. |
+| "five versions", "gauntlet loop", "make them compete" | Cast `gauntlet`: one rubric, 3 to 5 rival builds in worktrees, a blind judge, the user plays the top two. |
+| "you make the assets, I build the world" | Cast `editor`: agents stop editing level files; give the user an editor and a showcase of assets. |
+| "keep going overnight", "persistent mode" | Section 9 first, then `persistent` with a round cap and a commit at every green step. |
 
 ## Quick start (copy into a session)
 

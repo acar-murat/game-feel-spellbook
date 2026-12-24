@@ -430,6 +430,106 @@ Contents: [Time](#time) · [Impact](#impact) · [Camera](#camera) · [Motion and
 
 ---
 
+## Readability, progression and levels
+
+These came up again and again on the December 2026 vibe-coding streams once the mechanics worked and
+the games still did not read well [S21]. They sit next to feel: the player has to see what to do and
+want to do it before any hitstop matters.
+
+### Greyboxing (blockout)
+- **What**: build the level from plain untextured shapes first, play the route, then add art. A viewer
+  who works in games gave exactly this advice on stream (uploaded 23 Dec) when level design stalled [S21].
+- **Values**: one neutral material, a player-sized reference object in every room; art starts only
+  after the route has been played start to finish (*start*).
+- **Skip it when**: never for a new level; for a small art pass on a locked layout, go straight to art.
+- **Genres**: any game with levels.
+
+### Visible cue instead of a meter (diegetic feedback)
+- **What**: show a state on the character or the world instead of on a bar: a crouch that deepens as a
+  jump charges, a part that glows as it overheats. On stream the jump meter was removed for "a visual
+  difference from the mouse being at the beginning of a jump charge and at the end of it", and the heat
+  meter was called out: it "should be visual" [S21].
+- **Values**: at least two readable steps (starting, full); the change reads within 100–200 ms; offer the
+  plain meter as an accessibility option (*start*).
+- **Skip it when**: the exact number decides play (ammo count, a timer in a race); keep that as text.
+- **Genres**: action, platformers, simulators.
+
+### Text budget (no label clutter)
+- **What**: world text only where it carries a decision; shape, colour and context say the rest.
+  "People don't want to read. If they have to read, it has to be very important information. The speed,
+  they want to read that" [S21].
+- **Values**: one or two world labels per screen at most; signs for numbers the player acts on (speed,
+  price, distance); no labels on props whose shape already says what they are (*start*).
+- **Skip it when**: puzzle and story games where reading is the play.
+- **Genres**: all, especially casual and mobile.
+
+### Sightlines and landmarks ("weenie")
+- **What**: keep the next exciting place visible from where the player stands, so curiosity pulls them
+  forward. Walt Disney's name for the tall landmark at the end of a street is a *weenie*. On 11 Dec,
+  arches and fog that blocked the view of deeper biomes were removed because "the crazy biomes make the
+  player want to go deeper" [S21].
+- **Values**: the next goal visible from each area's entrance; fog starts beyond the next landmark, not
+  before it; one tall, unique silhouette per area (*start*).
+- **Skip it when**: horror and stealth, where hiding what is ahead is the point.
+- **Genres**: open levels, runners, exploration, progression games.
+
+### Backdrop (blurred non-playable background)
+- **What**: a detailed but unreachable background (a matte, a skybox, an HDRI, distant set dressing) that
+  makes a small playable space feel large. In a stream uploaded on 23 Dec: "It looks like you can go there, but it's not...
+  it's blurry, that's the whole point. It's contextual" [S21].
+- **Values**: playable area sharp, backdrop softened by depth of field or distance haze so nobody tries
+  to reach it; invisible collision before it; backdrop on a cheaper material and lower LOD (*start*).
+- **Skip it when**: open-world games where everything visible should be reachable.
+- **Genres**: platformers, arena and level-based games.
+
+### Rarity tiers (visual language)
+- **What**: each rarity tier adds one more feedback channel, so rarity reads at a glance. The 11 Dec
+  stream spelled out a ladder: basic with no modifier, rare with a colour, epic with a glow, legendary
+  radiating, the top tier with spinning elements and animation [S21].
+- **Values**: 4 to 6 tiers; tier 1 plain, then colour, glow, particles, motion, in that order; never
+  colour alone (pair it with shape or motion for colour-blind players); the drop moment gets the matching
+  sound sting (*start*).
+- **Skip it when**: games without random rewards.
+- **Genres**: loot, gacha-style collection, roguelikes, simulators.
+
+### Progression gates and crescendo
+- **What**: the same core mechanic, with the scale and the stakes rising in steps. The rocket game's goals
+  were set to 300 m, 600 m, 2,000 m and 10,000 m, each in a new location [S21]; the vehicle ladder went
+  from "some metal plate with small wheels" to a go-kart, a golf cart and finally a dune buggy with two
+  crate slots, so "the progression feels natural".
+- **Values**: in distance and score games, each gate about 2 to 3 times the last (*start*); something new
+  to see or use at every gate; the first gate reachable in the first session.
+- **Skip it when**: short arcade games built for one sitting.
+- **Genres**: incremental, upgrade, simulator and physics-sandbox games.
+
+### Personal-best celebration
+- **What**: a short, loud moment when the player beats their own record: number count-up, sound sting,
+  particles, a hold. Asked for on stream (uploaded 23 Dec): "make it like a celebration when you reach a PB"
+  [S21].
+- **Values**: hold 0.5–1 s; count-up 0.5–1 s; only on a real new best, never on every run (*start*).
+- **Skip it when**: n/a; keep it skippable for players who retry fast.
+- **Genres**: score, distance and time-trial games.
+
+### Camera-relative input
+- **What**: in third person, "forward" means away from the camera, not the character's facing. In a
+  stream uploaded on 22 Dec: "the direction of the cheese should be based off of my camera" [S21]; in one uploaded the next day, an agent
+  playtester kept failing because when the camera did not follow, its inputs felt reversed.
+- **Values**: rebuild the input basis from the camera's yaw every frame; when the camera cuts or snaps,
+  keep the old basis until the stick or key is released (about 0.2 s), so the character does not flip
+  direction (*start*).
+- **Skip it when**: fixed-camera and tank-control games, by design.
+- **Genres**: third-person action, platformers, vehicles.
+
+### Fast restart
+- **What**: in hard-by-design games, the time from failing to playing again decides whether failure feels
+  fair. "If I'm bad at the game, that's a good thing" only holds if retrying is instant [S21].
+- **Values**: back in control within 1–2 s of failing; checkpoint at the start of every hard section;
+  say up front whether a fall loses progress (*start*).
+- **Skip it when**: roguelikes, where the run reset is the design.
+- **Genres**: platformers, physics and precision games.
+
+---
+
 ## Sources
 
 - [S1] Sakurai on hitstop, Famitsu column vol. 490, translated by Source Gaming:
@@ -463,5 +563,8 @@ Contents: [Time](#time) · [Impact](#impact) · [Camera](#camera) · [Motion and
 - [S19] Valorant headshot sound reverted (Kotaku): <https://kotaku.com/players-disliked-valorants-new-headshot-sound-so-much-t-1843183562>
 - [S20] Overwatch netcode: Tim Ford, GDC 2017 <https://gdcvault.com/play/1024001>; "favor the shooter"
   developer update coverage <https://www.pcgamesn.com/overwatch/cute-stickers-and-little-cups-help-explain-the-overwatch-netcode>
+- [S21] xQc's December 2026 vibe-coding streams, as uploaded to his YouTube channel (auto-generated
+  captions; timestamps in [docs/sources.md](../../../docs/sources.md)). Stream remarks, not tested values:
+  the numbers in this section are starting points from practice, marked *start*.
 - Further: Derek Mattson (Naughty Dog), GDC 2024, on hit reactions and why effects cannot rescue bad hit
   detection: <https://media.gdcvault.com/gdc2024/Slides/GDC+slide+presentations/Mattson_Derek_ASecondShot_Notes.pdf>

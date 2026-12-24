@@ -25,6 +25,31 @@ This project is not affiliated with, sponsored by or endorsed by anyone listed h
 | [Vaibhav Sisinty on X: Pong Master controls](https://x.com/VaibhavSisinty/status/2133177911570301254) | Forehand, backhand, slice and smash controls. (unverified) |
 | [vibecodelikexqc.com timeline](https://vibecodelikexqc.com/timeline) | Unofficial fan timeline, including the "prompt spells" idea. Fan archive, treat with care. |
 
+### Stream videos read for 0.2.0 (11 to 23 December)
+
+Uploads on xQc's YouTube channel, read through their auto-generated captions (which misspell names and
+skip words; quotes in the skills are short and checked against the timestamps). Dates are upload dates
+unless a news report fixes the stream date. These show what was tried on stream; they are not evidence
+for any number.
+
+| Video | What it contributes |
+|---|---|
+| [Claude AI CRASHED xQc's $10K PC Vibe Coding a Roblox Game](https://www.youtube.com/watch?v=hchAxhGURCY), uploaded 11 Dec | "I'm the spellcaster and you're the book" ([13:13](https://www.youtube.com/watch?v=hchAxhGURCY&t=793s)), the idea behind the `spells` skill; checkpoint across all agents ([25:17](https://www.youtube.com/watch?v=hchAxhGURCY&t=1517s)); pause after the current task, not stop ([26:19](https://www.youtube.com/watch?v=hchAxhGURCY&t=1579s)); showcase area ([19:51](https://www.youtube.com/watch?v=hchAxhGURCY&t=1191s)); headroom for the stream ([12:41](https://www.youtube.com/watch?v=hchAxhGURCY&t=761s)); text budget ([11:36](https://www.youtube.com/watch?v=hchAxhGURCY&t=696s)); sightlines over arches and fog ([14:56](https://www.youtube.com/watch?v=hchAxhGURCY&t=896s)); rarity ladder ([21:14](https://www.youtube.com/watch?v=hchAxhGURCY&t=1274s)); vehicle progression ([36:43](https://www.youtube.com/watch?v=hchAxhGURCY&t=2203s)). |
+| [xQc Starts Production on 4 NEW Games!](https://www.youtube.com/watch?v=0afvW0yo9_I), 21 Dec stream | The juice spell ([2:34](https://www.youtube.com/watch?v=0afvW0yo9_I&t=154s)), the yoink and observe skills ([3:20](https://www.youtube.com/watch?v=0afvW0yo9_I&t=200s)), the hyper cook combo ([4:04](https://www.youtube.com/watch?v=0afvW0yo9_I&t=244s)), top effort on mechanics only ([4:43](https://www.youtube.com/watch?v=0afvW0yo9_I&t=283s)), copying skills from one agent's "skill book" to another ([5:32](https://www.youtube.com/watch?v=0afvW0yo9_I&t=332s)); the rocket prototype inspired by an unreleased indie game ([7:10](https://www.youtube.com/watch?v=0afvW0yo9_I&t=430s)). |
+| [xQc Puts GPT-6.3 Astra Up Against Claude Opus 5.6 to See Who Can Make the Better Game!](https://www.youtube.com/watch?v=Nf1qpZkxeMs), uploaded 22 Dec | Same prompt to two models; five rival versions of a character ([9:58](https://www.youtube.com/watch?v=Nf1qpZkxeMs&t=598s)); a 10-minute timebox and camera-relative steering ([13:11](https://www.youtube.com/watch?v=Nf1qpZkxeMs&t=791s)); a debug menu for every mechanic ([21:48](https://www.youtube.com/watch?v=Nf1qpZkxeMs&t=1308s)) and "GIT this" ([22:39](https://www.youtube.com/watch?v=Nf1qpZkxeMs&t=1359s)); removing the jump meter for a visible cue ([23:21](https://www.youtube.com/watch?v=Nf1qpZkxeMs&t=1401s)). |
+| [xQc Vibecoded a game so addictive even SkyDive got hooked...](https://www.youtube.com/watch?v=Lbwd2Z6VUaQ), uploaded 23 Dec | "You make the assets. I build the world" and a viewer's in-game feedback button ([6:33](https://www.youtube.com/watch?v=Lbwd2Z6VUaQ&t=393s)); a computer-use agent asked to beat his best distance ([26:05](https://www.youtube.com/watch?v=Lbwd2Z6VUaQ&t=1565s)). |
+| [xQc Tries to Vibecode a Fortnite Clone](https://www.youtube.com/watch?v=rT6CZXekZO4), uploaded 23 Dec | Distance gates of 300, 600, 2,000 and 10,000 m ([3:01](https://www.youtube.com/watch?v=rT6CZXekZO4&t=181s)); a viewer's greyboxing advice ([4:36](https://www.youtube.com/watch?v=rT6CZXekZO4&t=276s)); personal-best celebration ([9:55](https://www.youtube.com/watch?v=rT6CZXekZO4&t=595s)); offloading agents to a second PC ([11:22](https://www.youtube.com/watch?v=rT6CZXekZO4&t=682s)); "is this not play tested?" ([24:20](https://www.youtube.com/watch?v=rT6CZXekZO4&t=1460s)); blurred backdrop ([36:09](https://www.youtube.com/watch?v=rT6CZXekZO4&t=2169s)); the second PC finding no SKILL.md files ([41:14](https://www.youtube.com/watch?v=rT6CZXekZO4&t=2474s)); the Fortnite request and the model declining it ([38:25 to 45:23](https://www.youtube.com/watch?v=rT6CZXekZO4&t=2305s)). |
+| [xQc Vibe Codes an ENTIRE Arcade From Scratch Using AI](https://www.youtube.com/watch?v=fu7hDlDqiHY), uploaded 23 Dec | "Gauntlet loop", rival loops that try to beat each other ([16:25](https://www.youtube.com/watch?v=fu7hDlDqiHY&t=985s)); persistent mode ([24:44](https://www.youtube.com/watch?v=fu7hDlDqiHY&t=1484s)); the hill climb loop described as "a method of self auditing using new agents" ([32:26](https://www.youtube.com/watch?v=fu7hDlDqiHY&t=1946s)). |
+| [xQc's Vibecoded Games Are Starting to Look INSANE...](https://www.youtube.com/watch?v=y-Bxv3N2-rY), uploaded 23 Dec | Naming every agent so it can be called out ([5:42](https://www.youtube.com/watch?v=y-Bxv3N2-rY&t=342s)); "the UI is very AI" and the five-reference fix ([25:20](https://www.youtube.com/watch?v=y-Bxv3N2-rY&t=1520s)); a project stalled on a permission prompt nobody saw ([29:33](https://www.youtube.com/watch?v=y-Bxv3N2-rY&t=1773s)). |
+
+### News after 18 December
+
+| Source | What it contributes |
+|---|---|
+| [Kotaku: xQc accused of vibe-coding a rip-off of an unreleased indie game](https://kotaku.com/twitch-streamer-xqc-accused-of-vibe-coding-rip-off-indie-game-steam-demo-2001012132) (22 Dec) | The 21 Dec rocket prototype and the developer's reaction; the reason the `match` spell only takes references the user may use. |
+| [Game*Spark: 20-minute AI prototype mimics year-plus game](https://en.gamespark.jp/article/2026/12/23/3634.html) (23 Dec) | The same event from the developer's side: clones can reach players before the original ships. |
+| [xqcworld.com timeline](https://xqcworld.com/timeline) | Fan timeline checked on 22 Dec: games started from 17 to 22 Dec, Opus 5.6 on 21 Dec, no public release yet, rumours it rejects. Fan site, treat with care. |
+
 ### Vocabulary posts and glossaries
 
 | Source | What it contributes |

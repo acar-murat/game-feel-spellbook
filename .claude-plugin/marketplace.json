@@ -6,8 +6,8 @@
     {
       "name": "game-feel-spellbook",
       "source": "./",
-      "description": "Skills: game-feel, prompt-spellbook, swarm-gamedev. Hook: blocks global time-scale changes in multiplayer gameplay code.",
-      "version": "0.1.0",
+      "description": "Skills: game-feel, prompt-spellbook, swarm-gamedev, spells. Hook: blocks global time-scale changes in multiplayer gameplay code.",
+      "version": "0.2.0",
       "category": "game-development",
       "tags": ["game-feel", "game-dev", "vibe-coding", "prompting"]
     }

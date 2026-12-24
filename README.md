@@ -12,7 +12,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://docs.claude.com/en/docs/claude-code/plugins"><img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg"></a>
-  <img alt="Skills: 3" src="https://img.shields.io/badge/skills-3-8a63d2.svg">
+  <img alt="Skills: 4" src="https://img.shields.io/badge/skills-4-8a63d2.svg">
   <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
   <a href="https://github.com/acar-murat/game-feel-spellbook/actions/workflows/validate.yml"><img alt="validate" src="https://github.com/acar-murat/game-feel-spellbook/actions/workflows/validate.yml/badge.svg"></a>
 </p>
@@ -57,6 +57,7 @@ That's it. The skills load on their own when you talk about feel, prompts or age
 /game-feel-spellbook:game-feel the jump feels floaty
 /game-feel-spellbook:prompt-spellbook make the landing page look premium
 /game-feel-spellbook:swarm-gamedev plan a 4-agent build of a tiny arena shooter
+/game-feel-spellbook:spells checkpoint
 ```
 
 <details>
@@ -65,7 +66,7 @@ That's it. The skills load on their own when you talk about feel, prompts or age
 ```bash
 git clone https://github.com/acar-murat/game-feel-spellbook
 mkdir -p ~/.claude/skills
-cp -r game-feel-spellbook/skills/game-feel game-feel-spellbook/skills/prompt-spellbook game-feel-spellbook/skills/swarm-gamedev ~/.claude/skills/
+cp -r game-feel-spellbook/skills/game-feel game-feel-spellbook/skills/prompt-spellbook game-feel-spellbook/skills/swarm-gamedev game-feel-spellbook/skills/spells ~/.claude/skills/
 ```
 
 On Windows, copy each folder in `skills/` to `%USERPROFILE%\.claude\skills\`.
@@ -81,6 +82,7 @@ The time-scale hook only comes with the plugin install. Hooks run in Claude Code
 |---|---|---|
 | [`game-feel`](skills/game-feel/) | Skill | Translates casual complaints ("floaty", "no punch", "laggy") into named techniques with starting values, triggers and scope. Includes engine snippets for Godot, Unity, Unreal, Bevy and the web. |
 | [`prompt-spellbook`](skills/prompt-spellbook/) | Skill | Turns vague creative asks ("make it look realistic", "make the site pop") into precise vocabulary, values and acceptance checks for games, websites, apps and video. |
+| [`spells`](skills/spells/) | Skill | A spell book: one word ("checkpoint", "pause", "git this", "match this", "gauntlet", "roll call") always expands into the same recipe with a check. Includes how to write your own spells and copy them to another machine or agent. |
 | [`swarm-gamedev`](skills/swarm-gamedev/) | Skill | A spec-first workflow for running agent swarms on a game: interview, SPEC.md, one owner per file, reviewer pass, "done when" checks. Ships with templates. |
 | [`hooks/`](hooks/) | Hook | Blocks edits that change the global time scale in gameplay code, the classic multiplayer hitstop desync bug. A small Node script, tested with `node --test`. |
 | [`examples/`](examples/) | Examples | Before and after prompts you can copy. |
@@ -101,6 +103,27 @@ Every request the skills write follows one shape:
 | Done when | a clip shows the freeze on every hit and no global time-scale call exists |
 
 A technical word helps because it packs a well-documented behaviour into one token. It only helps reliably when it comes with a number and a check.
+
+## Spells: one word, the same recipe every time
+
+> "I'm the spellcaster and you're the book. When I say do this spell, you know what the spell is and how to cast it."
+> xQc, on stream ([11 Dec 2026, 13:13](https://www.youtube.com/watch?v=hchAxhGURCY&t=793s))
+
+The `spells` skill holds the commands that kept coming back on the streams, written down as fixed recipes so an agent casts them the same way every time:
+
+| Say | The agent does | Ends with |
+|---|---|---|
+| `checkpoint` | stops new work, lets running tasks finish, merges every branch into one build, tags it | one build with everyone's work, running |
+| `pause` | finishes the current step, then waits (`stop` cancels now) | where each agent stopped |
+| `git this` | commits the working version, branches before the next variant | a clean `git status` |
+| `observe` | pulls frames and captions from a video reference at the moments that matter | reference notes per frame |
+| `match` / `yoink` | builds toward a reference; a **fresh** reviewer scores each round against a rubric; round cap | side-by-side capture and scores |
+| `gauntlet` | 3 to 5 rival versions in worktrees, judged blind | one version kept |
+| `debug menu` | a slider for every feel constant, saved back to the constants file | live tuning, no re-prompting |
+| `roll call` | names every running agent: task, files, last update, blocked or not | nobody silently stuck |
+
+Eighteen spells in all, plus a template for your own: [`skills/spells/references/spell-book.md`](skills/spells/references/spell-book.md).
+Two rules come built in: spells never lift permissions or limits, and `match` only takes references you may use (your own art, licensed or public-domain material, or a shipped game used only to name its techniques).
 
 ## Cheat sheet: 15 terms worth knowing
 
@@ -162,6 +185,9 @@ They are documented starting points. Where a value comes from shipped code (Cele
 **Does more vocabulary make the model smarter?**
 No controlled study tests game-feel words. Studies on code generation suggest gains come from explicit specs, edge cases and checks. That is why every term here ships with a number and a "done when".
 
+**Is `yoink` about copying other people's games?**
+No. `match` (alias `yoink`) converges on a reference *you may use*: your own concept art, a licensed or public-domain asset, or a shipped game used only to name its techniques ("low warm key light, heavy height fog, 35° camera"). It does not rebuild another studio's game, characters, levels, assets or code, and it says so when asked to.
+
 **My game is single-player. Is the hook in my way?**
 World hitstop and slow-mo are fine in single-player. Set `GAME_FEEL_ALLOW_TIMESCALE=1` in your environment and the hook stands aside. It also ignores comments and plain reads such as `Time.timeScale == 0`.
 
@@ -172,6 +198,8 @@ In December 2026, xQc spent his streams vibe-coding games with AI agent swarms: 
 On a call during the 13 Dec stream, Lauren Tan ([@poteto](https://x.com/poteto)) told him to "learn more words": you can only ask for what you can name ([clip](https://x.com/alexmichael/status/2132289701050532012)). Vocabulary lists exploded on X within days, and one clip reportedly shows him reading a list of graphics terms out loud as a prompt ([TikTok](https://www.tiktok.com/@vlewl/video/7719648843754786070), unverified).
 
 The lists were great at names and thin on numbers, triggers and checks. The swarm still produced conflicting instructions and bugs. Words alone don't ship feel. This repo packs each word with a value, a source, a scope and an acceptance check, filtered for multiplayer, and puts the one rule that must never break into a hook.
+
+Then the streams went further. On 21 December xQc started naming his own commands on stream: a "juice spell" for graphics, a "yoink skill" that loops on a reference "until the new agents cannot find any difference", an "observe skill" for video references and a "hyper cook" combo ([video](https://www.youtube.com/watch?v=0afvW0yo9_I&t=154s)). Two problems showed up fast. Within two days his second PC had none of those skills ("found no SKILL.md files"), and the reference loop had been aimed at an indie developer's unreleased game ([Kotaku](https://kotaku.com/twitch-streamer-xqc-accused-of-vibe-coding-rip-off-indie-game-steam-demo-2001012132)) and at Fortnite. Version 0.2.0 adds the `spells` skill: the same commands as portable recipes with checks, and a reference rule that keeps them on your own game.
 
 The deeper roots are older: Vlambeer's screenshake talk, "Juice it or Lose it", Swink's *Game Feel*, Sakurai's hitstop columns, Eiserloh's camera math and Celeste's open-source player code. Full list: [`docs/sources.md`](docs/sources.md).
 

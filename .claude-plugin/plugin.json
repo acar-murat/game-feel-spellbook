@@ -1,10 +1,10 @@
 {
   "name": "game-feel-spellbook",
-  "version": "0.1.0",
-  "description": "Game-feel vocabulary for AI-built games: turn 'make it feel better' into hitstop, trauma screen shake, coyote time and friends, with real numbers, engine snippets, an agent-swarm workflow and a multiplayer time-scale guard.",
+  "version": "0.2.0",
+  "description": "Game-feel vocabulary for AI-built games: turn 'make it feel better' into hitstop, trauma screen shake, coyote time and friends, with real numbers, engine snippets, an agent-swarm workflow, a spell book of reusable agent commands and a multiplayer time-scale guard.",
   "author": { "name": "acar-murat", "url": "https://github.com/acar-murat" },
   "homepage": "https://github.com/acar-murat/game-feel-spellbook",
   "repository": "https://github.com/acar-murat/game-feel-spellbook",
   "license": "MIT",
-  "keywords": ["game-feel", "juice", "hitstop", "screen-shake", "coyote-time", "game-dev", "vibe-coding", "prompting", "godot", "unity", "unreal", "skills"]
+  "keywords": ["game-feel", "juice", "hitstop", "screen-shake", "coyote-time", "game-dev", "vibe-coding", "prompting", "godot", "unity", "unreal", "skills", "spells"]
 }

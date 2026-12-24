@@ -53,6 +53,20 @@ about (see SKILL.md step 1) before changing anything. Values marked *start* are 
 | "the car feels like a brick / boat" | wrong grip curve or camera | tune lateral grip and weight transfer; camera follow damping; tyre squeal and haptics | camera damping k 5–10 (*start*) |
 | "the puzzle pieces feel dead" | no snap or settle | snap with ease-out-back; settle squash; click sound on lock | snap 100–150 ms (*start*) |
 
+## Readability, progression and levels
+
+| They say | Usually means | Check / apply first | Starting values |
+|---|---|---|---|
+| "the meter is ugly", "the UI looks AI" | state shown on bars instead of on the thing itself | replace the bar with a visible cue on the character or object; keep the bar as an option | two readable steps, readable in 100–200 ms (*start*) |
+| "too much text", "labels everywhere" | world labels on things whose shape already says what they are | cut labels to the numbers players act on (speed, price, distance) | 1–2 world labels per screen (*start*) |
+| "I don't know where to go", "nothing makes me want to go further" | the next goal is hidden by fog, walls or arches | open a sightline to the next landmark; push fog back past it | next goal visible from each area entrance (*start*) |
+| "it feels claustrophobic", "the level feels small" | playable space with nothing beyond it | blurred, unreachable backdrop with depth of field or haze; collision before it | backdrop clearly softer than the playable area (*start*) |
+| "rare stuff doesn't look rare" | tiers differ only in colour or not at all | rarity ladder: plain, colour, glow, particles, motion | 4–6 tiers (*start*) |
+| "progression feels flat", "the upgrades don't matter" | same scale and stakes all game | gates that grow 2–3× each step, something new at each gate, a celebration on a new best | first gate in the first session (*start*) |
+| "controls feel reversed", "I go the wrong way when the camera turns" | input read in character space, or the basis flips when the camera snaps | camera-relative input; hold the old basis until input is released | hold ~0.2 s after a camera cut (*start*) |
+| "it's frustrating" (in a hard game) | slow restarts or unclear loss of progress | respawn fast, checkpoint each hard section, say what a fall costs | back in control within 1–2 s (*start*) |
+| "the level is a mess", "I can't build levels with this" | art before layout, or agents rebuilding levels the user wants to own | greybox first; give the user an editor and keep agents on assets (spells: `editor`) | route played start to finish before art (*start*) |
+
 ## When the words are vague
 
 If the user only says "make it feel better", do not guess one fix. Ask which verb they use most, or
